@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blur — جلسة ألعاب ولا أروع</title>
+<style>
+:root{
+  --bg:#070d18; --bg2:#0c1626; --card:#101d31; --card2:#16263f;
+  --navy:#1b3355; --steel:#8fa8c4; --silver:#d7e2ee; --white:#f4f8fc;
+  --muted:#9db2c9; --line:rgba(167,190,218,.22); --accent:#c9d9ea;
+  --gold:#e8c97a; --red:#e05260; --green:#3ecf8e; --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--white);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(90,130,180,.35),transparent 60%),
+    radial-gradient(700px 450px at 0% 10%,rgba(40,70,115,.45),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  min-height:100vh;padding:18px 14px 44px;
+}
+.wrap{max-width:980px;margin:0 auto}
+header{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;
+  padding:30px 22px 26px;text-align:center;
+  background:linear-gradient(135deg,rgba(38,64,102,.85),rgba(13,25,44,.92) 55%,rgba(24,44,74,.85));
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);
+}
+header::before,header::after{
+  content:"";position:absolute;width:560px;height:180px;border-radius:50%;
+  border:26px solid rgba(190,210,232,.16);transform:rotate(-14deg);pointer-events:none;
+}
+header::before{top:-120px;right:-160px}
+header::after{bottom:-140px;left:-180px;border-color:rgba(120,155,200,.14)}
+.logo{
+  font-size:64px;font-weight:900;letter-spacing:1px;line-height:1;
+  background:linear-gradient(180deg,#fff 15%,#c7d7ea 45%,#7e9cc0 70%,#e9f1f9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(140,175,220,.35));
+}
+.tagline{font-size:24px;font-weight:800;margin-top:10px}
+.sub{color:var(--muted);margin-top:6px;font-size:15px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--silver)}
+.points{
+  margin-top:18px;display:inline-flex;align-items:center;gap:10px;position:relative;z-index:1;
+  background:linear-gradient(180deg,#eef4fb,#b9cde3);color:#10233c;font-weight:900;
+  border-radius:999px;padding:10px 22px;font-size:18px;box-shadow:0 10px 26px rgba(150,185,225,.35);
+}
+.lobby{
+  margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+  background:linear-gradient(180deg,rgba(24,42,70,.75),rgba(12,22,40,.85));
+}
+.lobby h2{font-size:18px;margin-bottom:12px}
+.player{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#0d1c31;
+  background:conic-gradient(from 40deg,#e9f1f9,#7e9cc0,#e9f1f9,#42597a,#e9f1f9);border:2px solid var(--silver)}
+.player .name{font-weight:800}
+.player .role{color:var(--muted);font-size:13px}
+.player .pts{margin-inline-start:auto;font-weight:900;color:var(--silver)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--silver);
+  border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.cat.active{background:linear-gradient(180deg,#f2f7fc,#b7cbdf);color:#10233c;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:52px}.tagline{font-size:20px}}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;position:relative;
+  background:linear-gradient(165deg,var(--card2),var(--card) 60%);
+  transition:transform .15s,border-color .15s;min-height:168px;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(200,220,245,.55)}
+.card.soon{cursor:default;opacity:.72}
+.card.soon:hover{transform:none}
+.icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:12px;
+  background:linear-gradient(145deg,rgba(215,230,246,.22),rgba(90,125,170,.18));border:1px solid var(--line)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
+.meta{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--silver)}
+.badge{position:absolute;top:14px;inset-inline-end:14px;font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
+.badge.live{background:rgba(62,207,142,.16);color:var(--green);border:1px solid rgba(62,207,142,.4)}
+.badge.soon-b{background:rgba(232,201,122,.14);color:var(--gold);border:1px solid rgba(232,201,122,.4)}
+#gameView{display:none;margin-top:16px;border:1px solid var(--line);border-radius:26px;padding:22px 18px;
+  background:linear-gradient(180deg,rgba(24,42,70,.8),rgba(10,19,35,.92));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#gameView.open{display:block}
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ghead h2{font-size:24px}
+.back{margin-inline-start:auto;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--white);
+  border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
+.btn{border:0;border-radius:14px;padding:13px 26px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;
+  background:linear-gradient(180deg,#f2f7fc,#aec6dd);color:#10233c;box-shadow:0 10px 24px rgba(150,185,225,.3)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--white);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.center{text-align:center}
+.status{font-size:18px;font-weight:800;margin:14px 0;min-height:28px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.choice{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--white);border-radius:14px;
+  padding:12px 20px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.choice.sel{background:linear-gradient(180deg,#f2f7fc,#aec6dd);color:#10233c}
+.wheel{width:190px;height:190px;margin:8px auto;border-radius:50%;display:grid;place-items:center;
+  border:10px solid #31496b;box-shadow:0 0 0 4px rgba(200,220,245,.35),0 20px 44px rgba(0,0,0,.5);
+  background:conic-gradient(#b03040 0 10%,#16263f 10% 20%,#b03040 20% 30%,#16263f 30% 40%,#b03040 40% 50%,#16263f 50% 60%,#b03040 60% 70%,#16263f 70% 80%,#b03040 80% 90%,#1e7a4d 90% 100%);
+  transition:transform 2.4s cubic-bezier(.12,.8,.16,1)}
+.wheel .num{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c4a73,#0d1c31);
+  display:grid;place-items:center;font-size:44px;font-weight:900;border:3px solid var(--silver)}
+.board3{display:grid;grid-template-columns:repeat(3,92px);gap:10px;justify-content:center;margin:10px auto}
+@media(max-width:420px){.board3{grid-template-columns:repeat(3,82px)}}
+.cell{height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  font-size:44px;font-weight:900;color:var(--white);cursor:pointer;font-family:inherit}
+.cell.x{color:#bcd6f2}.cell.o{color:var(--gold)}
+.board7{display:grid;grid-template-columns:repeat(7,46px);gap:6px;justify-content:center;margin:10px auto;direction:ltr}
+@media(max-width:420px){.board7{grid-template-columns:repeat(7,40px)}}
+.slot{width:46px;height:46px;border-radius:50%;border:2px solid rgba(167,190,218,.35);background:#0a1526;cursor:pointer;padding:0}
+@media(max-width:420px){.slot{width:40px;height:40px}}
+.slot.p1{background:radial-gradient(circle at 35% 30%,#eaf3fc,#7e9cc0)}
+.slot.p2{background:radial-gradient(circle at 35% 30%,#f6e3ae,#c9a24d)}
+.qbox{max-width:560px;margin:0 auto;text-align:center}
+.qprog{color:var(--muted);font-size:14px;margin-bottom:8px}
+.qtext{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:18px}
+.opt{display:block;width:100%;margin:9px 0;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  color:var(--white);border-radius:16px;padding:15px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;text-align:center}
+.opt.right{background:rgba(62,207,142,.22);border-color:var(--green)}
+.opt.wrong{background:rgba(224,82,96,.22);border-color:var(--red)}
+.dice{font-size:110px;line-height:1.15;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.reels{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.reel{width:86px;height:104px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;
+  font-size:52px;font-weight:900;background:linear-gradient(180deg,#1a2d4a,#0c182c)}
+.mem{display:grid;grid-template-columns:repeat(4,74px);gap:10px;justify-content:center;margin:10px auto}
+@media(max-width:420px){.mem{grid-template-columns:repeat(4,66px)}}
+.mcard{height:88px;border-radius:16px;border:1px solid var(--line);cursor:pointer;font-size:34px;font-family:inherit;
+  background:linear-gradient(150deg,#27436a,#12233d);color:transparent;transition:.2s}
+.mcard.open{background:linear-gradient(150deg,#eef4fb,#b9cde3);color:#10233c}
+.mcard.done{opacity:.45;cursor:default}
+.react{max-width:520px;margin:10px auto;height:230px;border-radius:22px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:24px;font-weight:900;cursor:pointer;user-select:none;text-align:center;padding:20px;
+  background:linear-gradient(160deg,#27436a,#12233d)}
+.react.wait{background:linear-gradient(160deg,#7a2432,#3d1220)}
+.react.go{background:linear-gradient(160deg,#1e7a4d,#0e3d27)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);z-index:50;
+  background:linear-gradient(180deg,#f2f7fc,#b7cbdf);color:#10233c;font-weight:900;border-radius:999px;
+  padding:12px 26px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .3s;font-size:16px;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);margin-top:30px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Blur</div>
+    <div class="tagline">جلسة ألعاب ولا أروع</div>
+    <div class="sub">ألعاب تلعبونها مع بعض داخل الفويس — اجمع نقاط وطلّع لفلك</div>
+    <div class="pills">
+      <span class="pill">ألعاب جماعية</span><span class="pill">نقاط ولفلات</span>
+      <span class="pill">مهام يومية</span><span class="pill">متجر وإطارات</span>
+    </div>
+    <div><span class="points">نقاطي: <span id="pts">0</span></span></div>
+  </header>
+
+  <section class="lobby">
+    <h2>اللاعبين (1)</h2>
+    <div class="player">
+      <div class="avatar">B</div>
+      <div><div class="name">أنت</div><div class="role">مضيف الجلسة</div></div>
+      <div class="pts"><span id="pts2">0</span> نقطة</div>
+    </div>
+  </section>
+
+  <nav class="cats" id="cats"></nav>
+  <main class="grid" id="grid"></main>
+
+  <section id="gameView">
+    <div class="ghead"><h2 id="gTitle"></h2><button class="back" onclick="closeGame()">رجوع للألعاب</button></div>
+    <div id="gBody"></div>
+  </section>
+
+  <footer>Blur — نسخة أولى، ألعاب جديدة تنضاف تباعاً</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+let points = parseInt(localStorage.getItem("blur_points")||"0",10)||0;
+function renderPts(){document.getElementById("pts").textContent=points;document.getElementById("pts2").textContent=points;}
+function addPts(n,msg){
+  points+=n;localStorage.setItem("blur_points",String(points));renderPts();
+  if(n>0) toast("+"+n+" نقطة"+(msg?" — "+msg:""));
+}
+let toastT;
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2200);}
+renderPts();
+
+const CATS=["الكل","أسئلة وذكاء","ضحك وسوالف","سرعة","طاولات وورق"];
+const GAMES=[
+ {id:"roulette",icon:"◎",name:"روليت",cat:"طاولات وورق",desc:"اختر أحمر أو أسود ودوّر العجلة، إذا وقفت على لونك تكسب.",meta:["لاعب+"],live:true},
+ {id:"xo",icon:"✕",name:"إكس أو",cat:"أسئلة وذكاء",desc:"تحدَّ الكمبيوتر في لعبة إكس أو، الفوز يعطيك نقاط.",meta:["ضد الكمبيوتر"],live:true},
+ {id:"c4",icon:"⬤",name:"أربعة بخط",cat:"أسئلة وذكاء",desc:"نزّل قطعتك بالعمود وسوِّ أربعة بخط قبل خصمك.",meta:["ضد الكمبيوتر"],live:true},
+ {id:"quiz",icon:"؟",name:"أسئلة وذكاء",cat:"أسئلة وذكاء",desc:"10 أسئلة عربية، كل جواب صح يعطيك نقاط.",meta:["10 أسئلة"],live:true},
+ {id:"dice",icon:"⚄",name:"نرد الحظ",cat:"ضحك وسوالف",desc:"ارمِ النرد، إذا جاك 5 أو 6 تكسب نقاط.",meta:["سريعة"],live:true},
+ {id:"slots",icon:"7",name:"سلوت",cat:"ضحك وسوالف",desc:"ثلاث رموز متشابهة = جائزة كبيرة.",meta:["حظ"],live:true},
+ {id:"memory",icon:"▦",name:"ذاكرة البطاقات",cat:"سرعة",desc:"اقلب البطاقات وطابق الأزواج بأقل محاولات.",meta:["تركيز"],live:true},
+ {id:"reaction",icon:"⚡",name:"سرعة رد الفعل",cat:"سرعة",desc:"انتظر الأخضر واضغط بأسرع ما عندك.",meta:["رد فعل"],live:true},
+ {id:"baloot",icon:"♠",name:"بلوت",cat:"طاولات وورق",desc:"بلوت سعودي كامل: صن وحكم وأشكل لين 152.",meta:["1-4 لاعبين"],live:false},
+ {id:"jakaro",icon:"✦",name:"جكارو",cat:"طاولات وورق",desc:"من 2 إلى 8 لاعبين، فردي أو فرق، دخّل كراتك للبيت.",meta:["2-8 لاعبين"],live:false},
+ {id:"chess",icon:"♞",name:"شطرنج",cat:"أسئلة وذكاء",desc:"شطرنج كامل بالقوانين، والباقين يتفرجون.",meta:["لاعبان"],live:false},
+ {id:"billiard",icon:"8",name:"بلياردو",cat:"طاولات وورق",desc:"بلياردو 8 كرات: دخّل كراتك وبعدها الـ8.",meta:["لاعبان"],live:false},
+ {id:"feud",icon:"▤",name:"فاميلي فيود",cat:"ضحك وسوالف",desc:"عايلتين تتحدون: وش أكثر جواب قالوه الناس؟",meta:["فرق"],live:false},
+ {id:"ludo",icon:"⚅",name:"لودو",cat:"ضحك وسوالف",desc:"ارمِ النرد وطلّع قطعك بالستة وسابق خصومك للبيت.",meta:["1-4 لاعبين"],live:false},
+ {id:"salfa",icon:"☰",name:"برا السالفة",cat:"ضحك وسوالف",desc:"الكل يعرف السالفة إلا واحد براها، اكشفوه قبل يكشفكم.",meta:["جماعية"],live:false},
+];
+let activeCat="الكل";
+function renderCats(){
+  document.getElementById("cats").innerHTML=CATS.map(c=>
+    `<button class="cat ${c===activeCat?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){activeCat=c;renderCats();renderGrid();}
+function renderGrid(){
+  const list=GAMES.filter(g=>activeCat==="الكل"||g.cat===activeCat);
+  document.getElementById("grid").innerHTML=list.map(g=>`
+    <article class="card ${g.live?"":"soon"}" ${g.live?`onclick="openGame('${g.id}')" `:""}>
+      <span class="badge ${g.live?"live":"soon-b"}">${g.live?"العب الحين":"قريباً"}</span>
+      <div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p>
+      <div class="meta"><span>${g.cat}</span>${g.meta.map(m=>`<span>${m}</span>`).join("")}</div>
+    </article>`).join("");
+}
+renderCats();renderGrid();
+
+const gv=document.getElementById("gameView"),gb=document.getElementById("gBody");
+function openGame(id){
+  const g=GAMES.find(x=>x.id===id);
+  document.getElementById("gTitle").textContent=g.name;
+  gv.classList.add("open");
+  ({roulette:gameRoulette,xo:gameXO,c4:gameC4,quiz:gameQuiz,dice:gameDice,
+    slots:gameSlots,memory:gameMemory,reaction:gameReaction}[id])();
+  gv.scrollIntoView({behavior:"smooth"});
+}
+function closeGame(){gv.classList.remove("open");gb.innerHTML="";clearTimeout(reactTimer);}
+
+/* ---------- روليت ---------- */
+let roulPick="red",roulDeg=0;
+function gameRoulette(){
+  gb.innerHTML=`<div class="center">
+    <div class="wheel" id="wheel"><div class="num" id="wheelNum">؟</div></div>
+    <div class="status" id="roulStatus">اختر لونك ودوّر العجلة</div>
+    <div class="row">
+      <button class="choice sel" id="pickRed" onclick="roulChoose('red')">🔴 أحمر</button>
+      <button class="choice" id="pickBlack" onclick="roulChoose('black')">⚫ أسود</button>
+    </div>
+    <div class="row"><button class="btn" id="roulBtn" onclick="roulSpin()">دوّر العجلة</button></div></div>`;
+}
+function roulChoose(c){roulPick=c;
+  document.getElementById("pickRed").classList.toggle("sel",c==="red");
+  document.getElementById("pickBlack").classList.toggle("sel",c==="black");}
+function roulSpin(){
+  const btn=document.getElementById("roulBtn");btn.disabled=true;
+  const reds=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+  const n=Math.floor(Math.random()*37);
+  roulDeg+=1440+Math.floor(Math.random()*360);
+  document.getElementById("wheel").style.transform=`rotate(${roulDeg}deg)`;
+  document.getElementById("roulStatus").textContent="تدور...";
+  setTimeout(()=>{
+    document.getElementById("wheelNum").textContent=n;
+    const color=n===0?"green":(reds.has(n)?"red":"black");
+    const label=n===0?"🟢 أخضر":(color==="red"?"🔴 أحمر":"⚫ أسود");
+    if(color===roulPick){document.getElementById("roulStatus").textContent=`وقفت على ${n} ${label} — فزت!`;addPts(50,"روليت");}
+    else document.getElementById("roulStatus").textContent=`وقفت على ${n} ${label} — حظ أوفر`;
+    btn.disabled=false;
+  },2450);
+}
+
+/* ---------- إكس أو ---------- */
+let xoBoard,xoOver;
+function gameXO(){
+  xoBoard=Array(9).fill("");xoOver=false;
+  gb.innerHTML=`<div class="center"><div class="status" id="xoStatus">دورك — أنت X</div>
+    <div class="board3" id="xoBoard"></div>
+    <div class="row"><button class="btn ghost" onclick="gameXO()">جولة جديدة</button></div></div>`;
+  drawXO();
+}
+function drawXO(){
+  document.getElementById("xoBoard").innerHTML=xoBoard.map((v,i)=>
+    `<button class="cell ${v.toLowerCase()}" onclick="xoMove(${i})">${v}</button>`).join("");
+}
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function winnerOf(b){for(const l of LINES){const[a,c,d]=l;if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];}
+  return b.every(x=>x)?"draw":null;}
+function xoMove(i){
+  if(xoOver||xoBoard[i])return;
+  xoBoard[i]="X";drawXO();
+  if(xoEnd())return;
+  document.getElementById("xoStatus").textContent="الكمبيوتر يفكر...";
+  setTimeout(()=>{xoBoard[xoAI()]="O";drawXO();xoEnd()||
+    (document.getElementById("xoStatus").textContent="دورك — أنت X");},420);
+}
+function xoAI(){
+  const empty=xoBoard.map((v,i)=>v?"":i).filter(v=>v!=="");
+  for(const p of["O","X"])for(const i of empty){const b=[...xoBoard];b[i]=p;if(winnerOf(b)===p)return i;}
+  if(!xoBoard[4])return 4;
+  return empty[Math.floor(Math.random()*empty.length)];
+}
+function xoEnd(){
+  const w=winnerOf(xoBoard);if(!w)return false;xoOver=true;
+  const s=document.getElementById("xoStatus");
+  if(w==="X"){s.textContent="فزت على الكمبيوتر!";addPts(60,"إكس أو");}
+  else if(w==="O")s.textContent="فاز الكمبيوتر — حاول مرة ثانية";
+  else{s.textContent="تعادل!";addPts(15,"تعادل");}
+  return true;
+}
+
+/* ---------- أربعة بخط ---------- */
+let c4Board,c4Over;const C4R=6,C4C=7;
+function gameC4(){
+  c4Board=Array.from({length:C4R},()=>Array(C4C).fill(0));c4Over=false;
+  gb.innerHTML=`<div class="center"><div class="status" id="c4Status">دورك — اضغط أي عمود</div>
+    <div class="board7" id="c4Board"></div>
+    <div class="row"><button class="btn ghost" onclick="gameC4()">جولة جديدة</button></div></div>`;
+  drawC4();
+}
+function drawC4(){
+  let h="";
+  for(let r=0;r<C4R;r++)for(let c=0;c<C4C;c++)
+    h+=`<button class="slot ${c4Board[r][c]===1?"p1":c4Board[r][c]===2?"p2":""}" onclick="c4Move(${c})"></button>`;
+  document.getElementById("c4Board").innerHTML=h;
+}
+function c4Drop(b,col,p){for(let r=C4R-1;r>=0;r--)if(!b[r][col]){b[r][col]=p;return true;}return false;}
+function c4Win(b,p){
+  const dirs=[[0,1],[1,0],[1,1],[1,-1]];
+  for(let r=0;r<C4R;r++)for(let c=0;c<C4C;c++){if(b[r][c]!==p)continue;
+    for(const[dr,dc]of dirs){let k=1;
+      for(let s=1;s<4;s++){const rr=r+dr*s,cc=c+dc*s;
+        if(rr<0||rr>=C4R||cc<0||cc>=C4C||b[rr][cc]!==p)break;k++;}
+      if(k===4)return true;}}
+  return false;
+}
+function c4Move(col){
+  if(c4Over||!c4Drop(c4Board,col,1))return;
+  drawC4();if(c4End())return;
+  document.getElementById("c4Status").textContent="الكمبيوتر يفكر...";
+  setTimeout(()=>{c4Drop(c4Board,c4AI(),2);drawC4();c4End()||
+    (document.getElementById("c4Status").textContent="دورك — اضغط أي عمود");},420);
+}
+function c4AI(){
+  const cols=[3,2,4,1,5,0,6].filter(c=>!c4Board[0][c]);
+  for(const p of[2,1])for(const c of cols){
+    const b=c4Board.map(r=>[...r]);c4Drop(b,c,p);if(c4Win(b,p))return c;}
+  return cols[Math.floor(Math.random()*cols.length)];
+}
+function c4End(){
+  const s=document.getElementById("c4Status");
+  if(c4Win(c4Board,1)){c4Over=true;s.textContent="أربعة بخط — فزت!";addPts(80,"أربعة بخط");return true;}
+  if(c4Win(c4Board,2)){c4Over=true;s.textContent="فاز الكمبيوتر — حاول مرة ثانية";return true;}
+  if(c4Board[0].every(x=>x)){c4Over=true;s.textContent="تعادل!";addPts(20,"تعادل");return true;}
+  return false;
+}
+
+/* ---------- أسئلة وذكاء ---------- */
+const QUIZ=[
+ ["ما عاصمة المملكة العربية السعودية؟",["جدة","الرياض","الدمام","مكة"],1],
+ ["كم عدد ألوان قوس قزح؟",["خمسة","ستة","سبعة","ثمانية"],2],
+ ["ما أكبر كوكب في المجموعة الشمسية؟",["زحل","المريخ","الأرض","المشتري"],3],
+ ["كم يساوي 15 × 4؟",["50","60","70","45"],1],
+ ["ما أطول نهر في العالم؟",["الأمازون","النيل","الفرات","المسيسيبي"],1],
+ ["في أي عام هجري كانت غزوة بدر؟",["1 هـ","2 هـ","3 هـ","5 هـ"],1],
+ ["ما العنصر الكيميائي الذي رمزه O؟",["ذهب","أكسجين","حديد","فضة"],1],
+ ["كم عدد لاعبي فريق كرة القدم داخل الملعب؟",["9","10","11","12"],2],
+ ["ما أصغر دولة في العالم؟",["موناكو","الفاتيكان","البحرين","مالطا"],1],
+ ["كم دقيقة في ثلاث ساعات ونصف؟",["190","200","210","220"],2],
+];
+let qIdx,qScore,qLock;
+function gameQuiz(){qIdx=0;qScore=0;drawQ();}
+function drawQ(){
+  qLock=false;
+  if(qIdx>=QUIZ.length){
+    gb.innerHTML=`<div class="qbox"><div class="qtext">خلصت الأسئلة!</div>
+      <div class="status">جبت ${qScore} من ${QUIZ.length}</div>
+      <div class="row"><button class="btn" onclick="gameQuiz()">العب مرة ثانية</button></div></div>`;
+    return;
+  }
+  const[q,opts]=QUIZ[qIdx];
+  gb.innerHTML=`<div class="qbox"><div class="qprog">سؤال ${qIdx+1} من ${QUIZ.length} — نقاط الجولة: ${qScore*20}</div>
+    <div class="qtext">${q}</div>
+    ${opts.map((o,i)=>`<button class="opt" onclick="answerQ(${i},this)">${o}</button>`).join("")}</div>`;
+}
+function answerQ(i,el){
+  if(qLock)return;qLock=true;
+  const correct=QUIZ[qIdx][2];
+  const opts=gb.querySelectorAll(".opt");
+  opts[correct].classList.add("right");
+  if(i===correct){qScore++;addPts(20,"جواب صح");}
+  else el.classList.add("wrong");
+  setTimeout(()=>{qIdx++;drawQ();},1100);
+}
+
+/* ---------- نرد ---------- */
+const FACES=["⚀","⚁","⚂","⚃","⚄","⚅"];
+function gameDice(){
+  gb.innerHTML=`<div class="center"><div class="dice" id="diceFace">⚄</div>
+    <div class="status" id="diceStatus">ارمِ النرد، 5 أو 6 تكسب</div>
+    <div class="row"><button class="btn" id="diceBtn" onclick="rollDice()">ارمِ النرد</button></div></div>`;
+}
+function rollDice(){
+  const btn=document.getElementById("diceBtn");btn.disabled=true;
+  let t=0;const iv=setInterval(()=>{
+    document.getElementById("diceFace").textContent=FACES[Math.floor(Math.random()*6)];
+    if(++t>9){clearInterval(iv);
+      const n=1+Math.floor(Math.random()*6);
+      document.getElementById("diceFace").textContent=FACES[n-1];
+      if(n>=5){document.getElementById("diceStatus").textContent=`جاك ${n} — فزت!`;addPts(30,"نرد");}
+      else document.getElementById("diceStatus").textContent=`جاك ${n} — حظ أوفر`;
+      btn.disabled=false;}
+  },70);
+}
+
+/* ---------- سلوت ---------- */
+const SYMS=["7","★","◆","♥","♠"];
+function gameSlots(){
+  gb.innerHTML=`<div class="center">
+    <div class="reels"><div class="reel" id="r0">7</div><div class="reel" id="r1">★</div><div class="reel" id="r2">◆</div></div>
+    <div class="status" id="slotStatus">ثلاث متشابهة = 150 نقطة</div>
+    <div class="row"><button class="btn" id="slotBtn" onclick="spinSlots()">دوّر</button></div></div>`;
+}
+function spinSlots(){
+  const btn=document.getElementById("slotBtn");btn.disabled=true;
+  let t=0;const iv=setInterval(()=>{
+    for(let i=0;i<3;i++)document.getElementById("r"+i).textContent=SYMS[Math.floor(Math.random()*SYMS.length)];
+    if(++t>12){clearInterval(iv);
+      const res=[0,1,2].map(()=>SYMS[Math.floor(Math.random()*SYMS.length)]);
+      res.forEach((s,i)=>document.getElementById("r"+i).textContent=s);
+      const st=document.getElementById("slotStatus");
+      if(res[0]===res[1]&&res[1]===res[2]){st.textContent="ثلاث متشابهة — جائزة كبرى!";addPts(150,"سلوت");}
+      else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2]){st.textContent="اثنين متشابهة — مكسب صغير";addPts(25,"سلوت");}
+      else st.textContent="ما ضبطت — دوّر مرة ثانية";
+      btn.disabled=false;}
+  },80);
+}
+
+/* ---------- ذاكرة ---------- */
+let memOpen,memDone,memMoves,memLock;
+function gameMemory(){
+  const syms=["★","◆","●","▲","■","♥"];
+  const deck=[...syms,...syms].sort(()=>Math.random()-.5);
+  memOpen=[];memDone=0;memMoves=0;memLock=false;
+  gb.innerHTML=`<div class="center"><div class="status" id="memStatus">طابق الأزواج الستة</div>
+    <div class="mem">${deck.map((s,i)=>`<button class="mcard" data-s="${s}" onclick="flipCard(this)">${s}</button>`).join("")}</div>
+    <div class="row"><button class="btn ghost" onclick="gameMemory()">جولة جديدة</button></div></div>`;
+}
+function flipCard(el){
+  if(memLock||el.classList.contains("open")||el.classList.contains("done"))return;
+  el.classList.add("open");memOpen.push(el);
+  if(memOpen.length<2)return;
+  memMoves++;memLock=true;
+  const[a,b]=memOpen;
+  if(a.dataset.s===b.dataset.s){
+    setTimeout(()=>{a.classList.add("done");b.classList.add("done");
+      memOpen=[];memLock=false;memDone++;
+      if(memDone===6){
+        const pts=Math.max(30,140-memMoves*5);
+        document.getElementById("memStatus").textContent=`خلصتها في ${memMoves} محاولة!`;
+        addPts(pts,"ذاكرة");
+      }else document.getElementById("memStatus").textContent=`زوج صح! باقي ${6-memDone}`;
+    },380);
+  }else{
+    setTimeout(()=>{a.classList.remove("open");b.classList.remove("open");
+      memOpen=[];memLock=false;},750);
+  }
+}
+
+/* ---------- سرعة رد فعل ---------- */
+let reactTimer=null,reactStart=0,reactState="idle";
+function gameReaction(){
+  reactState="idle";
+  gb.innerHTML=`<div class="center">
+    <div class="react" id="reactBox" onclick="reactTap()">اضغط هنا للبدء</div>
+    <div class="status" id="reactStatus">إذا صار أخضر اضغط بأسرع ما عندك</div></div>`;
+}
+function reactTap(){
+  const box=document.getElementById("reactBox"),st=document.getElementById("reactStatus");
+  if(reactState==="idle"||reactState==="done"){
+    reactState="wait";box.className="react wait";box.textContent="انتظر الأخضر...";
+    st.textContent="لا تضغط قبل الأخضر";
+    reactTimer=setTimeout(()=>{reactState="go";reactStart=performance.now();
+      box.className="react go";box.textContent="اضغط!";},1200+Math.random()*2800);
+  }else if(reactState==="wait"){
+    clearTimeout(reactTimer);reactState="idle";box.className="react";
+    box.textContent="بدري! اضغط للبدء من جديد";st.textContent="ضغطت قبل الأخضر";
+  }else if(reactState==="go"){
+    const ms=Math.round(performance.now()-reactStart);
+    reactState="done";box.className="react";box.textContent=ms+" مللي ثانية";
+    const pts=ms<250?80:ms<350?60:ms<500?40:20;
+    st.textContent=ms<300?"سرعة أسطورية! اضغط لجولة ثانية":"اضغط لجولة ثانية";
+    addPts(pts,"سرعة رد فعل");
+  }
+}
+</script>
+</body>
+</html>
