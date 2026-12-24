@@ -174,6 +174,25 @@ header::after{bottom:-140px;left:-180px;border-color:rgba(120,155,200,.14)}
   background:linear-gradient(160deg,rgba(38,64,102,.7),rgba(13,25,44,.85));font-size:19px;line-height:1.8}
 .hint-list{max-width:560px;margin:12px auto;display:flex;flex-direction:column;gap:8px;text-align:start}
 .hint{border:1px solid var(--line);border-radius:14px;padding:11px 16px;background:rgba(255,255,255,.05);font-size:16px}
+
+.jak-board{position:relative;width:min(92vw,520px);height:min(92vw,520px);margin:14px auto;border:1px solid var(--line);border-radius:50%;
+ background:radial-gradient(circle at 50% 45%,rgba(70,105,155,.35),rgba(10,19,35,.92) 68%);box-shadow:inset 0 0 60px rgba(0,0,0,.5),0 20px 44px rgba(0,0,0,.4)}
+.jak-cell{position:absolute;width:22px;height:22px;border-radius:50%;transform:translate(-50%,-50%);
+ background:rgba(215,226,238,.14);border:1px solid rgba(167,190,218,.4)}
+.jak-cell.start{background:rgba(62,207,142,.3);border-color:var(--green)}
+.jak-ball{position:absolute;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);z-index:3;
+ border:2px solid #fff;font-family:inherit;font-weight:900;font-size:13px;color:#fff;cursor:default;
+ box-shadow:0 6px 14px rgba(0,0,0,.5);display:grid;place-items:center;padding:0}
+.jak-ball.movable{cursor:pointer;animation:jakPulse .7s infinite alternate}
+@keyframes jakPulse{from{box-shadow:0 0 0 2px rgba(62,207,142,.4)}to{box-shadow:0 0 0 7px rgba(62,207,142,.85)}}
+.jak-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.jak-dice{font-size:84px;line-height:1;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55))}
+.jak-players{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;margin:10px auto}
+@media(max-width:560px){.jak-players{grid-template-columns:repeat(2,1fr)}}
+.jak-player{border:1px solid var(--line);border-radius:14px;padding:9px 6px;background:rgba(255,255,255,.04);font-size:13px}
+.jak-player.active{border-color:var(--green);box-shadow:0 0 0 2px rgba(62,207,142,.25)}
+.jak-dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;vertical-align:-2px;margin-inline-end:5px}
+.jak-log{max-width:560px;margin:8px auto;color:var(--muted);font-size:14px;min-height:22px}
 footer{text-align:center;color:var(--muted);margin-top:30px;font-size:13px}
 </style>
 </head>
@@ -235,7 +254,7 @@ const GAMES=[
  {id:"memory",icon:"▦",name:"ذاكرة البطاقات",cat:"سرعة",desc:"اقلب البطاقات وطابق الأزواج بأقل محاولات.",meta:["تركيز"],live:true},
  {id:"reaction",icon:"⚡",name:"سرعة رد الفعل",cat:"سرعة",desc:"انتظر الأخضر واضغط بأسرع ما عندك.",meta:["رد فعل"],live:true},
  {id:"baloot",icon:"♠",name:"بلوت",cat:"طاولات وورق",desc:"بلوت سعودي: أنت وشريكك ضد خصمين كمبيوتر، صن أو حكم وشلات لين نهاية الأوراق.",meta:["أنت + 3 كمبيوتر"],live:true},
- {id:"jakaro",icon:"✦",name:"جكارو",cat:"طاولات وورق",desc:"من 2 إلى 8 لاعبين، فردي أو فرق، دخّل كراتك للبيت.",meta:["2-8 لاعبين"],live:false},
+ {id:"jakaro",icon:"✦",name:"جكارو",cat:"طاولات وورق",desc:"أنت + 3 كمبيوتر: طلّع كراتك بالستة، كُل كرات الخصوم ووصّل الأربع للبيت.",meta:["أنت + 3 كمبيوتر"],live:true},
  {id:"chess",icon:"♞",name:"شطرنج",cat:"أسئلة وذكاء",desc:"شطرنج كامل بالقوانين، والباقين يتفرجون.",meta:["لاعبان"],live:false},
  {id:"billiard",icon:"8",name:"بلياردو",cat:"طاولات وورق",desc:"بلياردو 8 كرات: دخّل كراتك وبعدها الـ8.",meta:["لاعبان"],live:false},
  {id:"feud",icon:"▤",name:"فاميلي فيود",cat:"ضحك وسوالف",desc:"عايلتين تتحدون: وش أكثر جواب قالوه الناس؟",meta:["فرق"],live:false},
@@ -265,10 +284,10 @@ function openGame(id){
   document.getElementById("gTitle").textContent=g.name;
   gv.classList.add("open");
   ({roulette:gameRoulette,xo:gameXO,c4:gameC4,quiz:gameQuiz,dice:gameDice,
-    slots:gameSlots,memory:gameMemory,reaction:gameReaction,baloot:gameBaloot,salfa:gameSalfa}[id])();
+    slots:gameSlots,memory:gameMemory,reaction:gameReaction,baloot:gameBaloot,salfa:gameSalfa,jakaro:gameJakaro}[id])();
   gv.scrollIntoView({behavior:"smooth"});
 }
-function closeGame(){gv.classList.remove("open");gb.innerHTML="";clearTimeout(reactTimer);clearTimeout(balTimer);}
+function closeGame(){gv.classList.remove("open");gb.innerHTML="";clearTimeout(reactTimer);clearTimeout(balTimer);clearTimeout(jakTimer);}
 
 /* ---------- روليت ---------- */
 let roulPick="red",roulDeg=0;
@@ -807,6 +826,182 @@ function salfaGuess(w){
     salfa.msg=`غلط! الكلمة كانت «${salfa.item.w}» — انكشفت وخسرت الجولة.`;
   }
   drawSalfa();
+}
+
+/* ---------- جكارو ---------- */
+const JAK_NAMES=["أنت","سالم","نورة","فهد"];
+const JAK_COLORS=["#e05260","#3ecf8e","#e8c97a","#5aa9e6"];
+const JAK_TRACK=40,JAK_HOME=40;
+let jak=null,jakTimer=null;
+function gameJakaro(){
+  clearTimeout(jakTimer);
+  jak={balls:[0,1,2,3].map(()=>[-1,-1,-1,-1]),turn:0,dice:null,phase:"roll",
+       over:false,msg:"دورك — ارمِ النرد، الستة تطلّع كرة من البيت",log:""};
+  drawJakaro();
+}
+function jakAbs(p,prog){return (p*10+prog)%JAK_TRACK;}
+function jakMovable(p,dice){
+  return jak.balls[p].map((pos,i)=>({pos,i})).filter(({pos})=>
+    pos===-1 ? dice===6 : (pos<JAK_HOME && pos+dice<=JAK_HOME)).map(x=>x.i);
+}
+function jakCellPos(abs){
+  const a=(abs/JAK_TRACK)*Math.PI*2-Math.PI/2;
+  return {x:50+44*Math.cos(a),y:50+44*Math.sin(a)};
+}
+function drawJakaro(){
+  if(!jak)return;
+  const movable=(jak.turn===0&&jak.phase==="move"&&!jak.over)?jakMovable(0,jak.dice):[];
+  let cells="";
+  for(let i=0;i<JAK_TRACK;i++){
+    const c=jakCellPos(i);
+    cells+=`<div class="jak-cell ${i%10===0?"start":""}" style="left:${c.x}%;top:${c.y}%"></div>`;
+  }
+  let balls="";
+  // تجميع الكرات على نفس الخلية لإزاحتها قليلاً
+  const seen={};
+  for(let p=0;p<4;p++)for(let i=0;i<4;i++){
+    const pos=jak.balls[p][i];
+    if(pos<0||pos>=JAK_HOME)continue;
+    const abs=jakAbs(p,pos),key=abs;
+    const n=seen[key]=(seen[key]||0)+1;
+    const c=jakCellPos(abs);
+    const off=(n-1)*1.6;
+    const can=movable.includes(i);
+    balls+=`<button class="jak-ball ${can?"movable":""}" ${can?`onclick="jakMove(${i})"`:"disabled"}
+      style="left:${c.x+off}%;top:${c.y+off}%;background:radial-gradient(circle at 35% 30%,#ffffff88,transparent 45%),${JAK_COLORS[p]}"
+      title="${JAK_NAMES[p]}">${i+1}</button>`;
+  }
+  const players=[0,1,2,3].map(p=>{
+    const home=jak.balls[p].filter(x=>x>=JAK_HOME).length;
+    const base=jak.balls[p].filter(x=>x===-1).length;
+    const out=4-home-base;
+    const myBalls=p===0?`<div class="row" style="margin-top:6px">${jak.balls[0].map((pos,i)=>{
+      const can=movable.includes(i);
+      const label=pos===-1?"بيت":pos>=JAK_HOME?"وصلت":pos;
+      return `<button class="choice ${can?"sel":""}" style="padding:6px 10px;font-size:13px" ${can?`onclick="jakMove(${i})"`:"disabled"}>كرة ${i+1}: ${label}</button>`;
+    }).join("")}</div>`:"";
+    return `<div class="jak-player ${jak.turn===p&&!jak.over?"active":""}">
+      <span class="jak-dot" style="background:${JAK_COLORS[p]}"></span><b>${JAK_NAMES[p]}</b><br>
+      <span class="muted">بالبيت ${base} · بالطريق ${out} · وصلت ${home}/4</span>${myBalls}</div>`;
+  }).join("");
+  gb.innerHTML=`<div class="center">
+    <div class="bal-score"><span>أنت + سالم + نورة + فهد</span><span class="bal-mode">جكارو</span>
+      <span>وصلت كراتك: <b>${jak.balls[0].filter(x=>x>=JAK_HOME).length}/4</b></span></div>
+    <div class="status">${jak.msg}</div>
+    <div class="jak-board">${cells}${balls}
+      <div class="jak-center"><div><div class="jak-dice">${jak.dice?FACES[jak.dice-1]:"⚅"}</div>
+      <div class="muted">${jak.over?"انتهت":("دور "+JAK_NAMES[jak.turn])}</div></div></div>
+    </div>
+    <div class="jak-log">${jak.log||""}</div>
+    <div class="jak-players">${players}</div>
+    <div class="row">
+      ${jak.turn===0&&jak.phase==="roll"&&!jak.over?`<button class="btn" onclick="jakRoll()">ارمِ النرد</button>`:""}
+      ${jak.turn===0&&jak.phase==="move"&&!jak.over?`<span class="muted">اختر كرة مضيئة لتحريكها ${jak.dice} خطوات</span>`:""}
+      <button class="btn ghost" onclick="gameJakaro()">جولة جديدة</button>
+    </div></div>`;
+}
+function jakRoll(){
+  if(!jak||jak.over||jak.turn!==0||jak.phase!=="roll")return;
+  jak.dice=1+Math.floor(Math.random()*6);
+  const moves=jakMovable(0,jak.dice);
+  if(!moves.length){
+    jak.msg=`جاك ${jak.dice} — ما عندك حركة، الدور يروح`;
+    jak.log="تحتاج ستة لإخراج كرة من البيت";
+    jak.phase="wait";drawJakaro();
+    jakTimer=setTimeout(()=>jakNextTurn(false),1100);
+    return;
+  }
+  jak.phase="move";
+  jak.msg=`جاك ${jak.dice} — اختر الكرة`;
+  jak.log="";
+  drawJakaro();
+}
+function jakApplyMove(p,i){
+  const dice=jak.dice;
+  let captured=[],reached=false,entered=false;
+  if(jak.balls[p][i]===-1){jak.balls[p][i]=0;entered=true;}
+  else{
+    jak.balls[p][i]+=dice;
+    if(jak.balls[p][i]>=JAK_HOME){jak.balls[p][i]=JAK_HOME;reached=true;}
+  }
+  if(!reached){
+    const abs=jakAbs(p,jak.balls[p][i]);
+    if(abs%10!==0){ // خلايا البداية آمنة
+      for(let q=0;q<4;q++){if(q===p)continue;
+        for(let j=0;j<4;j++){
+          const qp=jak.balls[q][j];
+          if(qp>=0&&qp<JAK_HOME&&jakAbs(q,qp)===abs){
+            jak.balls[q][j]=-1;captured.push(JAK_NAMES[q]);
+          }
+        }
+      }
+    }
+  }
+  return {captured,reached,entered};
+}
+function jakMove(i){
+  if(!jak||jak.over||jak.turn!==0||jak.phase!=="move")return;
+  if(!jakMovable(0,jak.dice).includes(i))return;
+  const r=jakApplyMove(0,i);
+  jakAfterMove(0,r);
+}
+function jakAfterMove(p,r){
+  const parts=[];
+  if(r.entered)parts.push(JAK_NAMES[p]+" طلّع كرة من البيت");
+  if(r.captured.length)parts.push(JAK_NAMES[p]+" أكل كرة "+[...new Set(r.captured)].join(" و")+" ورجّعها للبيت!");
+  if(r.reached)parts.push(JAK_NAMES[p]+" وصّل كرة للبيت ("+jak.balls[p].filter(x=>x>=JAK_HOME).length+"/4)");
+  jak.log=parts.join(" · ");
+  if(jak.balls[p].every(x=>x>=JAK_HOME)){
+    jak.over=true;jak.phase="done";
+    if(p===0){jak.msg="فزت بالجكارو! كل كراتك وصلت البيت 🏆";drawJakaro();addPts(120,"جكارو");}
+    else{jak.msg="فاز "+JAK_NAMES[p]+" بالجكارو — حظ أوفر";drawJakaro();addPts(15,"جكارو");}
+    return;
+  }
+  const extra=jak.dice===6||r.captured.length>0||r.reached;
+  jak.phase="wait";
+  jak.msg=extra?(p===0?"دورك مرة ثانية! ارمِ النرد":JAK_NAMES[p]+" له دور إضافي..."):"";
+  drawJakaro();
+  jakTimer=setTimeout(()=>jakNextTurn(extra),extra&&p===0?250:950);
+}
+function jakNextTurn(extra){
+  if(!jak||jak.over)return;
+  if(!extra)jak.turn=(jak.turn+1)%4;
+  jak.dice=null;jak.phase="roll";
+  jak.msg=jak.turn===0?"دورك — ارمِ النرد":"دور "+JAK_NAMES[jak.turn]+"...";
+  drawJakaro();
+  if(jak.turn!==0)jakTimer=setTimeout(jakAITurn,800);
+}
+function jakAITurn(){
+  if(!jak||jak.over||jak.turn===0)return;
+  const p=jak.turn;
+  jak.dice=1+Math.floor(Math.random()*6);
+  const moves=jakMovable(p,jak.dice);
+  jak.msg=JAK_NAMES[p]+" رمى "+jak.dice+"...";
+  drawJakaro();
+  jakTimer=setTimeout(()=>{
+    if(!jak||jak.over)return;
+    if(!moves.length){
+      jak.log=JAK_NAMES[p]+" ما عنده حركة";
+      jak.phase="wait";drawJakaro();
+      jakTimer=setTimeout(()=>jakNextTurn(false),800);
+      return;
+    }
+    // اختيار ذكي: إخراج > أكل > وصول > أبعد كرة
+    let best=moves[0],bestScore=-1;
+    for(const i of moves){
+      const pos=jak.balls[p][i];
+      let score=pos===-1?50:pos;
+      if(pos>=0&&pos+jak.dice>=JAK_HOME)score+=80;
+      if(pos>=0&&pos+jak.dice<JAK_HOME){
+        const abs=jakAbs(p,pos+jak.dice);
+        if(abs%10!==0)for(let q=0;q<4;q++){if(q===p)continue;
+          if(jak.balls[q].some(qp=>qp>=0&&qp<JAK_HOME&&jakAbs(q,qp)===abs))score+=70;}
+      }
+      if(score>bestScore){bestScore=score;best=i;}
+    }
+    const r=jakApplyMove(p,best);
+    jakAfterMove(p,r);
+  },750);
 }
 </script>
 </body>
