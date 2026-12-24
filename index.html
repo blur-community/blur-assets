@@ -147,6 +147,33 @@ header::after{bottom:-140px;left:-180px;border-color:rgba(120,155,200,.14)}
   background:linear-gradient(180deg,#f2f7fc,#b7cbdf);color:#10233c;font-weight:900;border-radius:999px;
   padding:12px 26px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:transform .3s;font-size:16px;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
+
+.muted{color:var(--muted)}
+.bal-score{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.05);font-size:15px}
+.bal-mode{font-weight:900;color:var(--silver);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.bal-table{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px auto;max-width:640px}
+@media(max-width:560px){.bal-table{grid-template-columns:repeat(2,1fr)}}
+.seat{border:1px solid var(--line);border-radius:16px;padding:10px 6px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;gap:8px}
+.seat.active{border-color:var(--green);box-shadow:0 0 0 2px rgba(62,207,142,.25)}
+.seat-name{font-size:13px;color:var(--muted);font-weight:800}
+.pcard{width:58px;height:82px;border-radius:10px;border:2px solid #b9cde3;background:linear-gradient(160deg,#ffffff,#dbe7f3);
+  color:#10233c;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 8px 18px rgba(0,0,0,.35);padding:0}
+.pcard.red{color:#b03040}
+.pcard .prank{font-size:22px;font-weight:900;line-height:1}
+.pcard .psuit{font-size:24px;line-height:1}
+.pcard.legal{border-color:var(--green);box-shadow:0 0 0 3px rgba(62,207,142,.35),0 8px 18px rgba(0,0,0,.35)}
+.pcard.dim{opacity:.45;cursor:default}
+.pcard.empty{background:rgba(255,255,255,.05);border-style:dashed;color:var(--muted);cursor:default;box-shadow:none}
+.hand{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px auto;max-width:680px}
+.hand .pcard{width:64px;height:92px}
+.hand .pcard.legal:hover{transform:translateY(-6px)}
+.hand-label{color:var(--muted);font-size:14px;margin-top:8px}
+.salfa-secret{border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px auto;max-width:560px;
+  background:linear-gradient(160deg,rgba(38,64,102,.7),rgba(13,25,44,.85));font-size:19px;line-height:1.8}
+.hint-list{max-width:560px;margin:12px auto;display:flex;flex-direction:column;gap:8px;text-align:start}
+.hint{border:1px solid var(--line);border-radius:14px;padding:11px 16px;background:rgba(255,255,255,.05);font-size:16px}
 footer{text-align:center;color:var(--muted);margin-top:30px;font-size:13px}
 </style>
 </head>
@@ -207,13 +234,13 @@ const GAMES=[
  {id:"slots",icon:"7",name:"سلوت",cat:"ضحك وسوالف",desc:"ثلاث رموز متشابهة = جائزة كبيرة.",meta:["حظ"],live:true},
  {id:"memory",icon:"▦",name:"ذاكرة البطاقات",cat:"سرعة",desc:"اقلب البطاقات وطابق الأزواج بأقل محاولات.",meta:["تركيز"],live:true},
  {id:"reaction",icon:"⚡",name:"سرعة رد الفعل",cat:"سرعة",desc:"انتظر الأخضر واضغط بأسرع ما عندك.",meta:["رد فعل"],live:true},
- {id:"baloot",icon:"♠",name:"بلوت",cat:"طاولات وورق",desc:"بلوت سعودي كامل: صن وحكم وأشكل لين 152.",meta:["1-4 لاعبين"],live:false},
+ {id:"baloot",icon:"♠",name:"بلوت",cat:"طاولات وورق",desc:"بلوت سعودي: أنت وشريكك ضد خصمين كمبيوتر، صن أو حكم وشلات لين نهاية الأوراق.",meta:["أنت + 3 كمبيوتر"],live:true},
  {id:"jakaro",icon:"✦",name:"جكارو",cat:"طاولات وورق",desc:"من 2 إلى 8 لاعبين، فردي أو فرق، دخّل كراتك للبيت.",meta:["2-8 لاعبين"],live:false},
  {id:"chess",icon:"♞",name:"شطرنج",cat:"أسئلة وذكاء",desc:"شطرنج كامل بالقوانين، والباقين يتفرجون.",meta:["لاعبان"],live:false},
  {id:"billiard",icon:"8",name:"بلياردو",cat:"طاولات وورق",desc:"بلياردو 8 كرات: دخّل كراتك وبعدها الـ8.",meta:["لاعبان"],live:false},
  {id:"feud",icon:"▤",name:"فاميلي فيود",cat:"ضحك وسوالف",desc:"عايلتين تتحدون: وش أكثر جواب قالوه الناس؟",meta:["فرق"],live:false},
  {id:"ludo",icon:"⚅",name:"لودو",cat:"ضحك وسوالف",desc:"ارمِ النرد وطلّع قطعك بالستة وسابق خصومك للبيت.",meta:["1-4 لاعبين"],live:false},
- {id:"salfa",icon:"☰",name:"برا السالفة",cat:"ضحك وسوالف",desc:"الكل يعرف السالفة إلا واحد براها، اكشفوه قبل يكشفكم.",meta:["جماعية"],live:false},
+ {id:"salfa",icon:"☰",name:"برا السالفة",cat:"ضحك وسوالف",desc:"الكل يعرف الكلمة السرية إلا واحد براها، تلميحات وتصويت وكشف.",meta:["أنت + 3 كمبيوتر"],live:true},
 ];
 let activeCat="الكل";
 function renderCats(){
@@ -238,10 +265,10 @@ function openGame(id){
   document.getElementById("gTitle").textContent=g.name;
   gv.classList.add("open");
   ({roulette:gameRoulette,xo:gameXO,c4:gameC4,quiz:gameQuiz,dice:gameDice,
-    slots:gameSlots,memory:gameMemory,reaction:gameReaction}[id])();
+    slots:gameSlots,memory:gameMemory,reaction:gameReaction,baloot:gameBaloot,salfa:gameSalfa}[id])();
   gv.scrollIntoView({behavior:"smooth"});
 }
-function closeGame(){gv.classList.remove("open");gb.innerHTML="";clearTimeout(reactTimer);}
+function closeGame(){gv.classList.remove("open");gb.innerHTML="";clearTimeout(reactTimer);clearTimeout(balTimer);}
 
 /* ---------- روليت ---------- */
 let roulPick="red",roulDeg=0;
@@ -497,6 +524,289 @@ function reactTap(){
     st.textContent=ms<300?"سرعة أسطورية! اضغط لجولة ثانية":"اضغط لجولة ثانية";
     addPts(pts,"سرعة رد فعل");
   }
+}
+
+/* ---------- بلوت ---------- */
+const SUITS=[{s:"♠",n:"سبيت",red:false},{s:"♥",n:"هاص",red:true},{s:"♦",n:"ديمن",red:true},{s:"♣",n:"شيريا",red:false}];
+const RANKS=["A","K","Q","J","10","9","8","7"];
+const BAL_NAMES=["أنت","خصم يمين","شريكك","خصم يسار"];
+let bal=null,balTimer=null;
+function balCardPts(c){
+  if(bal.mode==="hokm"&&c.suit===bal.trump)
+    return {J:20,"9":14,A:11,"10":10,K:4,Q:3,"8":0,"7":0}[c.rank];
+  return {A:11,"10":10,K:4,Q:3,J:2,"9":0,"8":0,"7":0}[c.rank];
+}
+function balCardPower(c){
+  if(bal.mode==="hokm"&&c.suit===bal.trump)
+    return 100+["7","8","Q","K","10","A","9","J"].indexOf(c.rank);
+  return ["7","8","9","J","Q","K","10","A"].indexOf(c.rank);
+}
+function balLegal(hand){
+  if(!bal.trick.length)return hand;
+  const lead=bal.trick[0].card.suit;
+  const follow=hand.filter(c=>c.suit===lead);
+  return follow.length?follow:hand;
+}
+function gameBaloot(){
+  clearTimeout(balTimer);
+  const deck=[];
+  for(let s=0;s<4;s++)for(const r of RANKS)deck.push({suit:s,rank:r});
+  deck.sort(()=>Math.random()-.5);
+  bal={hands:[0,1,2,3].map(i=>deck.slice(i*8,i*8+8)),trick:[],turn:0,leader:0,
+       mode:null,trump:null,score:[0,0],tricks:[0,0],over:false,lastWinner:null,msg:"اختر صن أو حكم لبدء الجولة"};
+  bal.hands[0].sort((a,b)=>a.suit-b.suit||RANKS.indexOf(a.rank)-RANKS.indexOf(b.rank));
+  drawBaloot();
+}
+function balChoose(mode,trump){
+  if(!bal||bal.mode)return;
+  bal.mode=mode;bal.trump=(trump===undefined?null:trump);
+  bal.msg=mode==="sun"?"صن — دورك، العب ورقة":"حكم "+SUITS[bal.trump].s+" "+SUITS[bal.trump].n+" — دورك، العب ورقة";
+  drawBaloot();
+}
+function balCardHTML(c,clickable,legal){
+  const su=SUITS[c.suit];
+  return `<button class="pcard ${su.red?"red":""} ${legal?"legal":"dim"}" ${clickable&&legal?`onclick="balPlay('${c.rank}',${c.suit})"`:"disabled"}>
+    <span class="prank">${c.rank}</span><span class="psuit">${su.s}</span></button>`;
+}
+function drawBaloot(){
+  if(!bal)return;
+  const legal=bal.mode&&bal.turn===0&&!bal.over?balLegal(bal.hands[0]):[];
+  const modeLabel=!bal.mode?"اختيار اللعب":bal.mode==="sun"?"صن":"حكم "+SUITS[bal.trump].s+" "+SUITS[bal.trump].n;
+  const trickHTML=[0,1,2,3].map(p=>{
+    const t=bal.trick.find(x=>x.player===p);
+    return `<div class="seat ${bal.turn===p&&bal.mode&&!bal.over?"active":""}">
+      <div class="seat-name">${BAL_NAMES[p]}${p!==0?" · "+bal.hands[p].length+" ورقة":""}</div>
+      ${t?balCardHTML(t.card,false,true):`<div class="pcard empty">·</div>`}</div>`;
+  }).join("");
+  gb.innerHTML=`<div class="center">
+    <div class="bal-score">
+      <span>نحن (أنت + شريكك): <b>${bal.score[0]}</b></span>
+      <span class="bal-mode">${modeLabel}</span>
+      <span>هم: <b>${bal.score[1]}</b></span>
+    </div>
+    <div class="status" id="balStatus">${bal.msg}</div>
+    ${!bal.mode?`<div class="row">
+      <button class="btn" onclick="balChoose('sun')">صن</button>
+      ${SUITS.map((su,i)=>`<button class="choice" onclick="balChoose('hokm',${i})">حكم ${su.s} ${su.n}</button>`).join("")}
+    </div>`:""}
+    <div class="bal-table">${trickHTML}</div>
+    <div class="hand-label">أوراقك ${bal.mode&&bal.turn===0&&!bal.over?"— الأوراق المضيئة قانونية":""}</div>
+    <div class="hand">${bal.hands[0].map(c=>balCardHTML(c,true,legal.includes(c))).join("")||"<span class='muted'>خلصت أوراقك</span>"}</div>
+    <div class="row"><button class="btn ghost" onclick="gameBaloot()">جولة جديدة</button></div>
+  </div>`;
+}
+function balTrickWinner(trick){
+  let best=trick[0];
+  for(const t of trick.slice(1)){
+    const c=t.card,b=best.card;
+    const cTrump=bal.mode==="hokm"&&c.suit===bal.trump;
+    const bTrump=bal.mode==="hokm"&&b.suit===bal.trump;
+    if(cTrump&&!bTrump)best=t;
+    else if(cTrump===bTrump&&c.suit===b.suit&&balCardPower(c)>balCardPower(b))best=t;
+    else if(!cTrump&&!bTrump&&c.suit===trick[0].card.suit&&b.suit!==trick[0].card.suit)best=t;
+  }
+  return best.player;
+}
+function balPlay(rank,suit){
+  if(!bal||bal.over||bal.turn!==0||!bal.mode)return;
+  const idx=bal.hands[0].findIndex(c=>c.rank===rank&&c.suit===suit);
+  if(idx<0)return;
+  const card=bal.hands[0][idx];
+  if(!balLegal(bal.hands[0]).includes(card)){bal.msg="لازم تتبع نفس النوع إن عندك منه";drawBaloot();return;}
+  bal.hands[0].splice(idx,1);
+  bal.trick.push({player:0,card});
+  balAdvance();
+}
+function balAIPlay(p){
+  const hand=bal.hands[p],legal=balLegal(hand);
+  let choice;
+  if(!bal.trick.length){
+    // يقود بورقة قوية نسبياً لكن يحتفظ بأقوى أوراق الحكم غالباً
+    choice=[...legal].sort((a,b)=>(balCardPts(b)+balCardPower(b)*.4)-(balCardPts(a)+balCardPower(a)*.4))[0];
+  }else{
+    const winner=balTrickWinner(bal.trick);
+    const partnerWinning=(winner%2)===(p%2);
+    const winning=legal.filter(c=>balTrickWinner([...bal.trick,{player:p,card:c}])===p);
+    if(partnerWinning){
+      // شريكه كاسب: يرمي نقاطاً إن كانت الشلة محسومة تقريباً، وإلا أرخص ورقة
+      choice=[...legal].sort((a,b)=>bal.trick.length===3?balCardPts(b)-balCardPts(a):balCardPts(a)-balCardPts(b))[0];
+    }else if(winning.length){
+      choice=winning.sort((a,b)=>(balCardPower(a)+balCardPts(a))-(balCardPower(b)+balCardPts(b)))[0];
+    }else{
+      choice=[...legal].sort((a,b)=>balCardPts(a)-balCardPts(b)||balCardPower(a)-balCardPower(b))[0];
+    }
+  }
+  hand.splice(hand.indexOf(choice),1);
+  bal.trick.push({player:p,card:choice});
+  balAdvance();
+}
+function balAdvance(){
+  if(bal.trick.length<4){
+    bal.turn=(bal.trick[bal.trick.length-1].player+1)%4;
+    bal.msg=bal.turn===0?"دورك — العب ورقة قانونية":"دور "+BAL_NAMES[bal.turn]+"...";
+    drawBaloot();
+    if(bal.turn!==0)balTimer=setTimeout(()=>{if(bal&&!bal.over)balAIPlay(bal.turn);},750);
+    return;
+  }
+  const winner=balTrickWinner(bal.trick);
+  const team=winner%2;
+  let pts=bal.trick.reduce((sum,t)=>sum+balCardPts(t.card),0);
+  const last=bal.hands.every(h=>h.length===0);
+  if(last)pts+=10;
+  bal.score[team]+=pts;bal.tricks[team]++;bal.lastWinner=winner;
+  bal.msg=(team===0?"الشلة لنا":"الشلة لهم")+" — "+BAL_NAMES[winner]+" كسبها بـ "+pts+" نقطة"+(last?" (فيها 10 الأخيرة)":"");
+  bal.turn=-1;drawBaloot();
+  balTimer=setTimeout(()=>{
+    if(!bal)return;
+    bal.trick=[];
+    if(last){balFinish();return;}
+    bal.leader=winner;bal.turn=winner;
+    bal.msg=winner===0?"دورك تقود الشلة الجديدة":"دور "+BAL_NAMES[winner]+" يقود...";
+    drawBaloot();
+    if(winner!==0)balTimer=setTimeout(()=>{if(bal&&!bal.over)balAIPlay(bal.turn);},750);
+  },1500);
+}
+function balFinish(){
+  bal.over=true;bal.turn=-1;
+  const total=bal.mode==="sun"?130:162;
+  let result,pts;
+  if(bal.score[0]>bal.score[1]){result="فزنا بالجولة!";pts=100;}
+  else if(bal.score[0]===bal.score[1]){result="تعادل بالجولة!";pts=40;}
+  else{result="فازوا بالجولة — حظ أوفر";pts=10;}
+  bal.msg=`انتهت الجولة: نحن ${bal.score[0]} — هم ${bal.score[1]} من ${total}. ${result}`;
+  drawBaloot();
+  addPts(pts,"بلوت");
+}
+
+/* ---------- برا السالفة ---------- */
+const SALFA_WORDS=[
+ {w:"قهوة عربية",cat:"مشروبات",hints:["تنصب بالدلة","معها تمر غالباً","رائحتها هيل وزعفران","ضيافة المجالس"],vague:["شي ينصب","له رائحة قوية","يجي مع الضيوف"]},
+ {w:"كرة قدم",cat:"رياضة",hints:["فيها حارس مرمى","تُلعب بالأقدام","فيها تسلل","شوطين وتسعين دقيقة"],vague:["فيها فريقين","الناس تصيح فيها","لها ملعب"]},
+ {w:"مطار",cat:"أماكن",hints:["فيه مدرج إقلاع","تختم جوازك فيه","حقائب وسير أمتعة","بوابات مغادرة"],vague:["مكان سفر","فيه انتظار كثير","ناس رايحة وجاية"]},
+ {w:"نخلة",cat:"طبيعة",hints:["تعطينا التمر","جذعها طويل وخشن","سعفها أخضر","رمز في شعار السعودية"],vague:["شي أخضر وطويل","يعيش بالحر","له ثمر"]},
+ {w:"جوال",cat:"تقنية",hints:["شاشته تلمس","فيه كاميرا وتطبيقات","ينشحن كل يوم","ما يفارق جيبك"],vague:["شي بيدك دايماً","فيه شاشة","ينشحن"]},
+ {w:"مدرسة",cat:"أماكن",hints:["فيها فصول وسبورة","جرس وحصة وفسحة","واجبات واختبارات","معلمين وطلاب"],vague:["مكان تعلم","فيه ناس كثير الصبح","له جدول"]},
+ {w:"بحر",cat:"طبيعة",hints:["ماؤه مالح","فيه موج وسفن","شاطئ ورمل","أسماك وغوص"],vague:["شي واسع وأزرق","فيه ماء","ريحه هوا"]},
+ {w:"سيارة",cat:"مواصلات",hints:["لها أربع كفرات","فيها دركسون ومقاعد","تعبى بنزين","تمشي على الطريق"],vague:["شي يمشي بسرعة","فيه مقاعد","يحتاج وقود"]},
+ {w:"طبيب",cat:"مهن",hints:["يلبس أبيض وسماعة","يعالج المرضى","يكتب وصفة دواء","يشتغل بالمستشفى"],vague:["شخص يساعد الناس","شغله مهم","يقابل ناس تعبانة"]},
+ {w:"قمر",cat:"طبيعة",hints:["يظهر بالليل","يمر بهلال وبدر","يدور حول الأرض","نوره ينعكس من الشمس"],vague:["شي بالسماء","يبان بالليل","شكله يتغير"]},
+ {w:"مكتبة",cat:"أماكن",hints:["رفوف مليانة كتب","الهدوء مطلوب فيها","تستعير وترجع","فيها كراسي قراءة"],vague:["مكان هادي","فيه رفوف","ناس تقرأ"]},
+ {w:"عسل",cat:"أكل",hints:["يصنعه النحل","حلو ولزج","يجي من الخلية","لونه ذهبي"],vague:["شي حلو","لونه ذهبي","يجي من الطبيعة"]},
+ {w:"طيارة",cat:"مواصلات",hints:["لها جناحين ومحركات","تطير فوق السحاب","فيها مضيفين ومقاعد","تحتاج مدرج"],vague:["شي يطير","فيه مقاعد","يسافر بعيد"]},
+ {w:"ساعة",cat:"أغراض",hints:["فيها عقارب أو أرقام","تلبس باليد","تقيس الوقت","فيها منبه"],vague:["شي صغير","له أرقام","يصحيك"]},
+ {w:"حديقة",cat:"أماكن",hints:["فيها عشب وأشجار","مراجيح وزحاليق","نزهة وشوي","ممرات للمشي"],vague:["مكان أخضر","ناس تتمشى فيه","فيه لعب عيال"]},
+ {w:"ثلاجة",cat:"أغراض",hints:["تبرد الأكل","فيها فريزر","تفتحها كل شوي","تحفظ الحليب والخضار"],vague:["شي بارد","بالمطبخ","فيه أكل"]},
+];
+const SALFA_NAMES=["أنت","سالم","نورة","فهد"];
+let salfa=null,salfaRoundScore=0;
+function gameSalfa(){
+  const item=SALFA_WORDS[Math.floor(Math.random()*SALFA_WORDS.length)];
+  salfa={item,outsider:Math.floor(Math.random()*4),stage:"hints",hintIdx:0,
+         hintsShown:[],votes:null,msg:""};
+  drawSalfa();
+}
+function salfaHintFor(p){
+  const it=salfa.item;
+  if(p===salfa.outsider)return it.vague[Math.floor(Math.random()*it.vague.length)];
+  const pool=it.hints.filter(h=>!salfa.hintsShown.some(x=>x.text===h));
+  return pool.length?pool[Math.floor(Math.random()*pool.length)]:it.hints[Math.floor(Math.random()*it.hints.length)];
+}
+function drawSalfa(){
+  if(!salfa)return;
+  const youOut=salfa.outsider===0;
+  let body="";
+  if(salfa.stage==="hints"){
+    body=`<div class="salfa-secret">${youOut
+      ?`أنت <b>برا السالفة!</b> التصنيف بس: <b>${salfa.item.cat}</b><br><span class="muted">مثّل إنك تعرف ولا تنكشف</span>`
+      :`الكلمة السرية: <b>${salfa.item.w}</b> <span class="muted">(${salfa.item.cat})</span><br><span class="muted">واحد من الأربعة برا السالفة، اكشفه من تلميحه</span>`}</div>
+    <div class="hint-list">${salfa.hintsShown.map(h=>`<div class="hint"><b>${SALFA_NAMES[h.player]}:</b> ${h.text}</div>`).join("")||"<div class='muted center'>لسا ما بدت التلميحات</div>"}</div>`;
+    if(salfa.hintIdx<4&&salfa.hintIdx!==0){
+      body+=`<div class="row"><button class="btn" onclick="salfaNextHint()">تلميح ${SALFA_NAMES[salfa.hintIdx]}</button></div>`;
+    }else if(salfa.hintIdx===0){
+      const opts=youOut?salfa.item.vague:salfa.item.hints;
+      body+=`<div class="status">اختر تلميحك:</div><div class="row">${opts.map(h=>
+        `<button class="choice" onclick="salfaMyHint('${h}')">${h}</button>`).join("")}</div>`;
+    }else{
+      body+=`<div class="status">خلصت التلميحات — صوّت: مين برا السالفة؟</div>
+      <div class="row">${[1,2,3].map(p=>`<button class="choice" onclick="salfaVote(${p})">${SALFA_NAMES[p]}</button>`).join("")}</div>`;
+    }
+  }else if(salfa.stage==="guess"){
+    const opts=[salfa.item.w,...SALFA_WORDS.filter(x=>x.cat===salfa.item.cat&&x.w!==salfa.item.w).slice(0,3).map(x=>x.w)];
+    while(opts.length<4){const r=SALFA_WORDS[Math.floor(Math.random()*SALFA_WORDS.length)].w;if(!opts.includes(r))opts.push(r);}
+    opts.sort(()=>Math.random()-.5);
+    body=`<div class="salfa-secret">انكشفت! أنت برا السالفة.<br><span class="muted">خمّن الكلمة السرية (${salfa.item.cat}) عشان تسرق الفوز:</span></div>
+    <div class="row">${opts.map(w=>`<button class="choice" onclick="salfaGuess('${w}')">${w}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="salfa-secret">${salfa.msg}</div>
+    <div class="hint-list">${salfa.hintsShown.map(h=>`<div class="hint"><b>${SALFA_NAMES[h.player]}:</b> ${h.text}</div>`).join("")}</div>
+    <div class="row"><button class="btn" onclick="gameSalfa()">جولة جديدة</button></div>`;
+  }
+  gb.innerHTML=`<div class="center">
+    <div class="bal-score"><span>اللاعبين: أنت، سالم، نورة، فهد</span><span class="bal-mode">برا السالفة</span><span>نقاط الجولات: <b>${salfaRoundScore}</b></span></div>
+    ${body}</div>`;
+}
+function salfaMyHint(text){
+  salfa.hintsShown.push({player:0,text});
+  salfa.hintIdx=1;drawSalfa();
+}
+function salfaNextHint(){
+  const p=salfa.hintIdx;
+  salfa.hintsShown.push({player:p,text:salfaHintFor(p)});
+  salfa.hintIdx++;drawSalfa();
+}
+function salfaVote(myVote){
+  const votes=[0,0,0,0];
+  votes[myVote]++;
+  for(let p=1;p<4;p++){
+    let target;
+    if(p===salfa.outsider){
+      const others=[0,1,2,3].filter(x=>x!==p);
+      target=others[Math.floor(Math.random()*others.length)];
+    }else if(Math.random()<0.62){
+      target=salfa.outsider;
+    }else{
+      const others=[0,1,2,3].filter(x=>x!==p&&x!==salfa.outsider);
+      target=others[Math.floor(Math.random()*others.length)];
+    }
+    votes[target]++;
+  }
+  salfa.votes=votes;
+  const max=Math.max(...votes);
+  const accused=votes.indexOf(max);
+  const voteText=votes.map((v,i)=>SALFA_NAMES[i]+": "+v).join(" · ");
+  if(accused===salfa.outsider){
+    if(salfa.outsider===0){salfa.stage="guess";salfa.voteText=voteText;drawSalfa();return;}
+    const guessed=Math.random()<0.3;
+    salfa.stage="done";
+    if(guessed){
+      salfa.msg=`التصويت (${voteText}) كشف ${SALFA_NAMES[salfa.outsider]}، بس خمّن الكلمة «${salfa.item.w}» وسرق الفوز!`;
+    }else{
+      salfaRoundScore+=60;
+      salfa.msg=`التصويت (${voteText}) كشف ${SALFA_NAMES[salfa.outsider]} — هو برا السالفة وما عرف الكلمة «${salfa.item.w}». فزنا!`;
+      addPts(60,"برا السالفة");
+    }
+  }else{
+    salfa.stage="done";
+    if(salfa.outsider===0){
+      salfaRoundScore+=80;
+      salfa.msg=`التصويت (${voteText}) اتهم ${SALFA_NAMES[accused]} بالغلط — وأنت برا السالفة ونجوت! الكلمة كانت «${salfa.item.w}».`;
+      addPts(80,"برا السالفة");
+    }else{
+      salfa.msg=`التصويت (${voteText}) اتهم ${SALFA_NAMES[accused]} بالغلط — اللي برا السالفة صدق ${SALFA_NAMES[salfa.outsider]}، والكلمة «${salfa.item.w}». هرب منا!`;
+    }
+  }
+  drawSalfa();
+}
+function salfaGuess(w){
+  salfa.stage="done";
+  if(w===salfa.item.w){
+    salfaRoundScore+=50;
+    salfa.msg=`خمّنت صح! الكلمة «${salfa.item.w}» — سرقت الفوز رغم إنك انكشفت.`;
+    addPts(50,"برا السالفة");
+  }else{
+    salfa.msg=`غلط! الكلمة كانت «${salfa.item.w}» — انكشفت وخسرت الجولة.`;
+  }
+  drawSalfa();
 }
 </script>
 </body>
